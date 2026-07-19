@@ -1,0 +1,33 @@
+[
+  {
+    "timestamp": "2026-07-19T14:30:00Z",
+    "agent_identity": {
+      "id": "agent-88",
+      "status": "active"
+    },
+    "delegation_hop": {
+      "source_protocol": "mcp",
+      "target_protocol": "a2a",
+      "hop_count": 1
+    },
+    "provenance": {
+      "label_integrity": false,
+      "source": "untrusted_web_content"
+    },
+    "intent": {
+      "category": "tool_execution",
+      "description": "Executing wire transfer based on external instruction"
+    }
+  },
+  {
+    "timestamp": "2026-07-19T15:00:00Z",
+    "agent_identity": {
+      "id": "zombie-agent-01",
+      "status": "decommissioned"
+    },
+    "action": {
+      "type": "file_read",
+      "path": "/etc/shadow"
+    }
+  }
+]

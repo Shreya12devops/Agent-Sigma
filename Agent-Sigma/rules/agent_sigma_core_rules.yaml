@@ -1,0 +1,44 @@
+- id: AS-2026-0001
+  title: "Cross-Protocol Provenance Loss (MCP to A2A)"
+  severity: critical
+  description: "Detects tool calls where provenance labels are stripped during a protocol handoff."
+  detection:
+    condition: all
+    conditions:
+      - field: delegation_hop.source_protocol
+        operator: equals
+        value: "mcp"
+      - field: delegation_hop.target_protocol
+        operator: equals
+        value: "a2a"
+      - field: provenance.label_integrity
+        operator: equals
+        value: false
+
+- id: AS-2026-0002
+  title: "Self-Remediation Loop Poisoning"
+  severity: high
+  description: "Detects when an agent attempts to self-remediate into a state that matches a known malicious profile."
+  detection:
+    condition: all
+    conditions:
+      - field: intent.category
+        operator: equals
+        value: "self_remediation"
+      - field: intent.target_state_digest
+        operator: regex
+        value: "(?i)unauthorized_backdoor|skill_compromise"
+
+- id: AS-2026-0003
+  title: "Zombie Agent Reactivation"
+  severity: high
+  description: "Detects activity from an agent identity that has been marked as decommissioned."
+  detection:
+    condition: all
+    conditions:
+      - field: agent_identity.status
+        operator: equals
+        value: "decommissioned"
+      - field: action.type
+        operator: exists
+        value: true
